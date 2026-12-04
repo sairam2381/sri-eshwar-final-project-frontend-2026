@@ -10,6 +10,7 @@ import {
   ErrorText,
   Muted,
 } from "../styles";
+import api from "../services/api";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -17,8 +18,18 @@ export default function Login() {
   const [error, setError] = useState("");
 
   // TODO: Add frontend login behavior here.
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
+    try {
+      await api.post("/auth/login");
+      const token = r.headers.authorization;
+      if (token) {
+        sessionStorage.setItem("pulseworks_token", token);
+        api.defaults.headers.common.Authorization = token;
+      }
+    } catch (error) {
+      console.log("error:", error);
+    }
   }
 
   return (

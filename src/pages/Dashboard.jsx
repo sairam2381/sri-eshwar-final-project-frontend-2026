@@ -9,6 +9,7 @@ import {
   StatNumber,
   Button,
 } from "../styles";
+import api from "../services/api";
 
 export default function Dashboard() {
   const [data, setData] = useState({
@@ -20,7 +21,14 @@ export default function Dashboard() {
   const nav = useNavigate();
 
   // TODO: Load dashboard counts and the current user's role.
-  async function loadDashboard() {}
+  async function loadDashboard() {
+    try {
+      const response = await api.get("/task/getAllTaskStats");
+      setData(response.data.data);
+    } catch (e) {
+      console.log("Error:", e);
+    }
+  }
 
   useEffect(() => {
     loadDashboard();

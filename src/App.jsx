@@ -1,5 +1,11 @@
 import React from "react";
-import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
 import {
   GlobalStyle,
   Shell,
@@ -25,6 +31,7 @@ import CreateTask from "./pages/CreateTask";
 import Users from "./pages/Users";
 import Analytics from "./pages/Analytics";
 import SettingsPage from "./pages/Settings";
+import api from "./services/api";
 
 function LayoutShell({ children }) {
   const nav = useNavigate();
@@ -38,7 +45,14 @@ function LayoutShell({ children }) {
   ];
 
   // TODO: Add logout behavior when you implement authentication.
-  function logout() {}
+  async function logout() {
+    try {
+      await api.post("/auth/logout");
+      nav("/login");
+    } catch (e) {
+      console.log("Error:", e);
+    }
+  }
 
   return (
     <Shell>
@@ -85,12 +99,54 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<WorkspacePage><Dashboard /></WorkspacePage>} />
-        <Route path="/tasks" element={<WorkspacePage><Tasks /></WorkspacePage>} />
-        <Route path="/tasks/create" element={<WorkspacePage><CreateTask /></WorkspacePage>} />
-        <Route path="/users" element={<WorkspacePage><Users /></WorkspacePage>} />
-        <Route path="/analytics" element={<WorkspacePage><Analytics /></WorkspacePage>} />
-        <Route path="/settings" element={<WorkspacePage><SettingsPage /></WorkspacePage>} />
+        <Route
+          path="/dashboard"
+          element={
+            <WorkspacePage>
+              <Dashboard />
+            </WorkspacePage>
+          }
+        />
+        <Route
+          path="/tasks"
+          element={
+            <WorkspacePage>
+              <Tasks />
+            </WorkspacePage>
+          }
+        />
+        <Route
+          path="/tasks/create"
+          element={
+            <WorkspacePage>
+              <CreateTask />
+            </WorkspacePage>
+          }
+        />
+        <Route
+          path="/users"
+          element={
+            <WorkspacePage>
+              <Users />
+            </WorkspacePage>
+          }
+        />
+        <Route
+          path="/analytics"
+          element={
+            <WorkspacePage>
+              <Analytics />
+            </WorkspacePage>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <WorkspacePage>
+              <SettingsPage />
+            </WorkspacePage>
+          }
+        />
       </Routes>
     </>
   );
