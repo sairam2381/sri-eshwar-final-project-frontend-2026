@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Title, Muted, Grid, Card, StatNumber } from "../styles";
+import api from "../services/api";
 
 export default function Analytics() {
   const [data, setData] = useState({
@@ -10,7 +11,14 @@ export default function Analytics() {
   });
 
   // TODO: Load task statistics for the analytics cards.
-  async function loadAnalytics() {}
+  async function loadAnalytics() {
+    try {
+      const response = await api.get("/getAllTaskStats");
+      setData(response?.data);
+    } catch (e) {
+      console.log("Error:", e);
+    }
+  }
 
   useEffect(() => {
     loadAnalytics();

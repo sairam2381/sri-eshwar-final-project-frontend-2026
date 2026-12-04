@@ -12,6 +12,7 @@ import {
   Button,
   ErrorText,
 } from "../styles";
+import api from "../services/api";
 
 export default function CreateTask() {
   const nav = useNavigate();
@@ -25,7 +26,14 @@ export default function CreateTask() {
   const [error, setError] = useState("");
 
   // TODO: Load users who can be assigned a task.
-  async function loadUsers() {}
+  async function loadUsers() {
+    try {
+      const response = await api.get("/task/getAllTasks");
+      setUsers(response.data.data);
+    } catch (e) {
+      console.log("Error:", e);
+    }
+  }
 
   useEffect(() => {
     loadUsers();
@@ -38,6 +46,12 @@ export default function CreateTask() {
   // TODO: Submit the new task and navigate back to the task list.
   async function submit(event) {
     event.preventDefault();
+    try {
+      const response = await api.post("/task/createTask", form);
+      navigate("/tasks");
+    } catch (e) {
+      console.log("Error:", e);
+    }
   }
 
   return (
