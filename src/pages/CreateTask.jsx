@@ -28,7 +28,7 @@ export default function CreateTask() {
   // TODO: Load users who can be assigned a task.
   async function loadUsers() {
     try {
-      const response = await api.get("/task/getAllTasks");
+      const response = await api.get("/user/getAllUsers");
       setUsers(response.data.data);
     } catch (e) {
       console.log("Error:", e);
